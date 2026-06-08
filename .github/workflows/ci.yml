@@ -1,0 +1,31 @@
+# Der Name, der dir später im "Actions"-Tab angezeigt wird.
+name: CI
+
+# WANN soll der Workflow laufen?
+on:
+  push:                      # bei jedem Push ...
+  pull_request:              # und bei Pull Requests gegen main
+    branches: [ master ]
+
+# WAS soll passieren? (ein oder mehrere "jobs")
+jobs:
+  build:
+    name: Build & Test
+    runs-on: ubuntu-latest   # WO: ein frischer Linux-Rechner von GitHub
+
+    steps:                   # die einzelnen Schritte, von oben nach unten
+      # 1. Deinen Code auf den Runner holen
+      - name: Code auschecken
+        uses: actions/checkout@v4
+
+      # 2. Java installieren
+      - name: JDK einrichten
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'   # an dein pom.xml anpassen (17 oder 21)
+          cache: maven         # Maven-Downloads zwischenspeichern -> schneller
+
+      # 3. Bauen und Tests laufen lassen
+      - name: Bauen & testen
+        run: mvn -B clean verify

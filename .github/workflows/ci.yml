@@ -3,14 +3,13 @@ name: CI
 on:
   push:
   pull_request:
-    branches: [ master ]
+    branches: [ main, master ]
 
 jobs:
   build:
-    name: Build & Test
+    name: Build, Test & Coverage
     runs-on: ubuntu-latest
     steps:
-
       - name: Code auschecken
         uses: actions/checkout@v4
 
@@ -21,5 +20,35 @@ jobs:
           java-version: '21'
           cache: maven
 
-      - name: Bauen & testen
-        run: mvn -B clean verify
+      - name: mvnw ausführbar machen
+        run: chmod +x mvnw
+
+      - name: Bauen & testen (mit JaCoCo)
+        run: ./mvnw -B clean verify
+
+      - name: Coverage-Report hochladen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-report
+          path: target/site/jacoco
+
+  lint:
+    name: Lint (Checkstyle)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code auschecken
+        uses: actions/checkout@v4
+
+      - name: JDK einrichten
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: mvnw ausführbar machen
+        run: chmod +x mvnw
+
+      - name: Checkstyle
+        run: ./mvnw -B checkstyle:check

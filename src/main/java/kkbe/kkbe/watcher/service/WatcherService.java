@@ -47,6 +47,16 @@ public class WatcherService {
         return watcher;
     }
 
+    /** Setzt das Steuer-Flag (Client übernimmt / gibt frei). Gibt null zurück, wenn unbekannt. */
+    public Watcher setControlled(String id, boolean controlled) {
+        Watcher watcher = watcherDirectory.get(id);
+        if (watcher == null) {
+            return null;
+        }
+        watcher.setControlled(controlled);
+        return watcher;
+    }
+
     /** Setzt den Status eines Watchers. Gibt null zurück, wenn unbekannt. */
     public Watcher reportStatus(String id, WatcherStatus status) {
         Watcher watcher = watcherDirectory.get(id);

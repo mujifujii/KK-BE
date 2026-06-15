@@ -1,5 +1,6 @@
 package kkbe.kkbe.simulation;
 
+import org.springframework.context.annotation.Profile;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
@@ -19,6 +20,7 @@ import kkbe.kkbe.ws.StateWebSocketHandler;
  * den neuen Zustand per WebSocket. 300 ms -> flüssige Bewegung.
  */
 @Component
+@Profile("!test") // im Test-Profil ruht die Simulation -> deterministische Integrationstests
 public class SimulationLoop {
 
     private final WatcherSimulator watcherSimulator;

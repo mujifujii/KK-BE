@@ -49,6 +49,9 @@ public class WatcherSimulator {
     public void tick() {
         List<Directive> directives = directiveService.getActive();
         for (Watcher watcher : watcherService.getAllWatchers()) {
+            if (watcher.isControlled()) {
+                continue; // vom Client gesteuert -> Simulator fasst ihn nicht an
+            }
             watcher.step(directives);
             maybeEscalate(watcher);
         }

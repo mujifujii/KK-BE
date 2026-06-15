@@ -15,6 +15,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import kkbe.kkbe.shared.location.Location;
 import kkbe.kkbe.watcher.Watcher;
+import kkbe.kkbe.watcher.dto.ControlRequest;
 import kkbe.kkbe.watcher.dto.CreateWatcherRequest;
 import kkbe.kkbe.watcher.dto.UpdateLocationRequest;
 import kkbe.kkbe.watcher.dto.UpdateStatusRequest;
@@ -74,6 +75,16 @@ public class WatcherController {
     @PatchMapping("/{id}/status")
     public Watcher updateStatus(@PathVariable String id, @RequestBody UpdateStatusRequest request) {
         Watcher watcher = watcherService.reportStatus(id, request.status());
+        if (watcher == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Watcher nicht gefunden: " + id);
+        }
+        return watcher;
+    }
+
+    /** POST /watchers/{id}/control -> Client übernimmt (true) oder gibt frei (false). */
+    @PostMapping("/{id}/control")
+    public Watcher setControl(@PathVariable String id, @RequestBody ControlRequest request) {
+        Watcher watcher = watcherService.setControlled(id, request.controlled());
         if (watcher == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Watcher nicht gefunden: " + id);
         }

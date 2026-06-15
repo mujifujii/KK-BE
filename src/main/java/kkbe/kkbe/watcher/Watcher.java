@@ -20,6 +20,7 @@ public class Watcher {
     private final String id;
     private Location location;
     private WatcherStatus status;
+    private boolean controlled = false;   // true = vom Client gesteuert, Simulator lässt ihn in Ruhe
 
     public Watcher(String id, Location location) {
         this.id = id;
@@ -151,5 +152,13 @@ public class Watcher {
 
     public WatcherStatus getStatus() {
         return status;
+    }
+
+    public void setControlled(boolean controlled) {
+        this.controlled = controlled;
+    }
+
+    public boolean isControlled() {
+        return controlled;
     }
 }

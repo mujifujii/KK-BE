@@ -21,6 +21,6 @@ public class WebSocketConfig implements WebSocketConfigurer {
     @Override
     public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
         registry.addHandler(stateWebSocketHandler, "/ws/state")
-                .setAllowedOrigins("http://localhost:4200");
+                .setAllowedOriginPatterns("http://localhost:4200", "https://*.netlify.app");
     }
 }
